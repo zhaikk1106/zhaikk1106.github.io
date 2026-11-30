@@ -15,6 +15,13 @@ if (-not $User) {
 $repo = "$User.github.io"
 $url  = "https://github.com/$User/$repo.git"
 
+# 若检测到本地代理端口，则本次推送走代理（不改动全局 git 配置）
+$proxyArgs = @()
+if (Get-NetTCPConnection -LocalPort 7890 -State Listen -ErrorAction SilentlyContinue) {
+  $proxyArgs = @("-c", "http.proxy=http://127.0.0.1:7890", "-c", "https.proxy=http://127.0.0.1:7890")
+  Write-Host "检测到本地代理 127.0.0.1:7890，将通过代理连接 GitHub" -ForegroundColor DarkGray
+}
+
 Write-Host "==> 1/3 构建文章数据" -ForegroundColor Cyan
 node build.js
 if ($LASTEXITCODE -ne 0) { Write-Host "构建失败" -ForegroundColor Red; exit 1 }
@@ -33,7 +40,7 @@ if (git status --porcelain) {
   $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
   git commit -m "更新博客内容 $stamp" --quiet
 }
-git push -u origin main
+git @proxyArgs push -u origin main
 if ($LASTEXITCODE -ne 0) {
   Write-Host "推送失败：请确认仓库 https://github.com/$User/$repo 已创建，并已完成 GitHub 登录" -ForegroundColor Red
   exit 1
