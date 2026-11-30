@@ -1,5 +1,21 @@
 [
   {
+    "id": "java-backend",
+    "title": "Java 后端开发",
+    "date": "2026-11-30",
+    "category": "技术",
+    "tags": [
+      "Java",
+      "后端",
+      "Spring Boot"
+    ],
+    "cover": "cover-2",
+    "icon": "☕",
+    "minutes": 3,
+    "excerpt": "从语言基础到工程落地，梳理一条能真正走通的 Java 后端路线。不追求大而全，只记录自己踩过的顺序。",
+    "html": "<p>从语言基础到工程落地，梳理一条能真正走通的 Java 后端路线。不追求大而全，只记录自己踩过的顺序。</p>\n<h2 id=\"为什么是-Java\">为什么是 Java</h2>\n<p>选择 Java 不是因为时髦，而是因为它的<strong>工程确定性</strong>：</p>\n<ul>\n<li>类型系统严格，重构时编译器替你兜底</li>\n<li>生态成熟，几乎所有问题都有现成方案</li>\n<li>招聘需求稳定，尤其在金融、电商、企业服务领域</li>\n</ul>\n<p>代价也很明确：啰嗦、启动慢、内存占用高。接受这些，就不容易在后面反复动摇。</p>\n<h2 id=\"技术栈全景\">技术栈全景</h2>\n<h3 id=\"语言基础\">语言基础</h3>\n<p>不要急着上框架。先把这几块练熟：</p>\n<p>| 主题 | 关键点 | |------|--------| | 集合框架 | <code>HashMap</code> 扩容机制、<code>ArrayList</code> 与 <code>LinkedList</code> 取舍 | | 并发 | 线程池参数含义、<code>synchronized</code> 与 <code>ReentrantLock</code> 差异 | | JVM | 内存分区、GC 分代、常见 OOM 排查思路 | | 泛型与反射 | 类型擦除、框架底层的反射调用 |</p>\n<h3 id=\"Web-框架\">Web 框架</h3>\n<p>Spring Boot 是事实标准。核心其实只有三件事：<strong>依赖注入、AOP、自动装配</strong>。</p>\n<pre data-lang=\"java\"><code>@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n\n    private final UserService userService;\n\n    public UserController(UserService userService) {\n        this.userService = userService;\n    }\n\n    @GetMapping(\"/{id}\")\n    public ResponseEntity&lt;UserVO&gt; get(@PathVariable Long id) {\n        return userService.findById(id)\n                .map(ResponseEntity::ok)\n                .orElse(ResponseEntity.notFound().build());\n    }\n}</code></pre>\n<p>构造器注入优于字段注入：依赖明确、可测、不会出现循环依赖的隐性陷阱。</p>\n<h3 id=\"数据库\">数据库</h3>\n<p>MySQL 是起点，但真正的分水岭在<strong>索引与事务</strong>：</p>\n<pre data-lang=\"sql\"><code>-- 联合索引遵循最左前缀，查询条件必须从 user_id 开始才走索引\nEXPLAIN SELECT id, amount, created_at\nFROM orders\nWHERE user_id = 10086 AND status = 1\nORDER BY created_at DESC\nLIMIT 20;</code></pre>\n<p>慢查询先看 <code>EXPLAIN</code>，别急着加缓存。索引没建对，缓存只会把问题推迟。</p>\n<h3 id=\"中间件\">中间件</h3>\n<p>按出现频率排：Redis（缓存/分布式锁）→ 消息队列（解耦/削峰）→ 注册中心（微服务）。</p>\n<p>每个都先问一句：<strong>不用它，我的系统会怎样？</strong> 答不上来就先别引入。</p>\n<h2 id=\"一个可落地的学习顺序\">一个可落地的学习顺序</h2>\n<ol>\n<li><strong>写得出</strong>：Java 基础 + 一个 CRUD 项目跑通（Spring Boot + MySQL + MyBatis）</li>\n<li><strong>写得好</strong>：分层清晰、异常统一处理、参数校验、日志规范</li>\n<li><strong>扛得住</strong>：加缓存、加索引、压测、看监控</li>\n<li><strong>拆得开</strong>：理解服务边界，再谈微服务，顺序不能反</li>\n</ol>\n<h2 id=\"写在最后\">写在最后</h2>\n<p>后端开发的难点从来不是框架 API，而是<strong>边界与取舍</strong>：什么时候该加锁、什么时候该异步、什么时候该用空间换时间。</p>\n<p>框架会换，这些判断力不会。</p>\n<p>（本文会随着实践持续修订。）</p>"
+  },
+  {
     "id": "hello-world",
     "title": "我的第一篇博客：为什么要开始写作",
     "date": "2026-11-26",
@@ -13,50 +29,5 @@
     "minutes": 1,
     "excerpt": "输出是最好的输入。聊聊我搭建这个博客的初衷，以及写作带给我的改变。",
     "html": "<p>输出是最好的输入。聊聊我搭建这个博客的初衷，以及写作带给我的改变。</p>\n<h2 id=\"为什么想写博客\">为什么想写博客</h2>\n<p>很长一段时间里，我学东西的方式是：看教程 → 觉得懂了 → 过两周忘光。后来我发现，<strong>能讲清楚的知识才是真正掌握的知识</strong>。</p>\n<p>写作就是最好的检验方式：</p>\n<ul>\n<li>写不出来，说明还没真懂</li>\n<li>写的过程会暴露思维的漏洞</li>\n<li>写完的东西可以被检索、被复用</li>\n</ul>\n<h2 id=\"这个博客会写什么\">这个博客会写什么</h2>\n<ol>\n<li><strong>技术探索</strong>：学前端过程中踩的坑、做的项目</li>\n<li><strong>读书笔记</strong>：把书里的东西用自己的话讲一遍</li>\n<li><strong>生活随笔</strong>：偶尔记录一些想法和感悟</li>\n</ol>\n<h2 id=\"一点期待\">一点期待</h2>\n<blockquote>不求日更，但求每篇都认真写。</blockquote>\n<p>希望一年后回来看，这里已经积累了一百篇文章。就像种一棵树，最好的时间是十年前，其次是现在。</p>"
-  },
-  {
-    "id": "front-end-roadmap",
-    "title": "前端学习路线：从入门到能做出东西",
-    "date": "2026-11-20",
-    "category": "技术",
-    "tags": [
-      "前端",
-      "学习笔记"
-    ],
-    "cover": "cover-2",
-    "icon": "⚛️",
-    "minutes": 1,
-    "excerpt": "结合我自己的踩坑经历，整理一条务实的 HTML/CSS/JS → 框架 → 工程化 学习路径。",
-    "html": "<p>结合我自己的踩坑经历，整理一条务实的 HTML/CSS/JS → 框架 → 工程化 学习路径。</p>\n<h2 id=\"第一阶段：三件套打地基\">第一阶段：三件套打地基</h2>\n<p>不要一上来就学框架。先把地基打牢：</p>\n<ol>\n<li><strong>HTML</strong>：理解语义化标签，知道什么时候用 <code>section</code> 什么时候用 <code>div</code></li>\n<li><strong>CSS</strong>：盒模型、Flex、Grid 是重点，别死背属性</li>\n<li><strong>JavaScript</strong>：闭包、原型链、异步（Promise / async）必须搞懂</li>\n</ol>\n<blockquote>检验标准：不查资料能写出一个 Todo List + 一个轮播图。</blockquote>\n<h2 id=\"第二阶段：选一个框架深入\">第二阶段：选一个框架深入</h2>\n<p>推荐 <code>Vue</code> 或 <code>React</code> 二选一，不要贪多：</p>\n<ul>\n<li>组件化思维</li>\n<li>状态管理</li>\n<li>路由</li>\n</ul>\n<h2 id=\"第三阶段：工程化与实战\">第三阶段：工程化与实战</h2>\n<ul>\n<li>包管理：<code>npm</code> / <code>pnpm</code></li>\n<li>构建工具：<code>Vite</code></li>\n<li>版本控制：<code>Git</code> 必须熟练</li>\n</ul>\n<h2 id=\"最后的建议\">最后的建议</h2>\n<p>学编程最快的路径是<strong>做项目</strong>。跟着教程做一个小博客、一个记账本，遇到问题再回头查，比刷十遍视频都有用。</p>"
-  },
-  {
-    "id": "cognitive-awakening-notes",
-    "title": "《认知觉醒》读书笔记",
-    "date": "2026-11-12",
-    "category": "读书",
-    "tags": [
-      "读书",
-      "思维"
-    ],
-    "cover": "cover-3",
-    "icon": "📖",
-    "minutes": 1,
-    "excerpt": "大脑的三重结构、元认知、拉伸区学习……这本书改变了我对学习和自律的理解。",
-    "html": "<p>大脑的三重结构、元认知、拉伸区学习……这本书改变了我对学习和自律的理解。</p>\n<h2 id=\"核心观点一：三重大脑\">核心观点一：三重大脑</h2>\n<p>人脑其实有三层：</p>\n<ul>\n<li><strong>本能脑</strong>：负责本能反应，求稳</li>\n<li><strong>情绪脑</strong>：负责情绪，追求即时满足</li>\n<li><strong>理智脑</strong>：负责理性思考，但力量最弱</li>\n</ul>\n<p>我们的拖延、刷手机停不下来，都是本能脑和情绪脑在主导。<strong>自律的本质，不是对抗，而是学会驱动它们。</strong></p>\n<h2 id=\"核心观点二：在拉伸区学习\">核心观点二：在拉伸区学习</h2>\n<blockquote>舒适区太easy会无聊，困难区太难会焦虑，拉伸区刚刚好。</blockquote>\n<p>学习内容应该选\"跳一跳够得着\"的难度。这也是为什么刷题要刷\"有点不会但能想明白\"的题。</p>\n<h2 id=\"核心观点三：元认知\">核心观点三：元认知</h2>\n<p>元认知就是\"对自己思考过程的思考\"。培养方法是<strong>复盘</strong>：每天花几分钟回顾自己做了什么、为什么这么做、有没有更好的方式。</p>\n<h2 id=\"我的行动清单\">我的行动清单</h2>\n<ol>\n<li>每天早上列出 3 件最重要的事</li>\n<li>学习时手机放到另一个房间</li>\n<li>每周写一篇复盘（这个博客就是开始）</li>\n</ol>"
-  },
-  {
-    "id": "hexo-setup-notes",
-    "title": "Hexo 博客搭建踩坑记录",
-    "date": "2026-11-02",
-    "category": "技术",
-    "tags": [
-      "Hexo",
-      "教程"
-    ],
-    "cover": "cover-4",
-    "icon": "🛠️",
-    "minutes": 1,
-    "excerpt": "从环境配置、主题美化到 GitHub Pages 部署，记录搭建过程中遇到的所有坑和解决方案。",
-    "html": "<p>从环境配置、主题美化到 GitHub Pages 部署，记录搭建过程中遇到的所有坑和解决方案。</p>\n<h2 id=\"环境准备\">环境准备</h2>\n<p>需要安装：</p>\n<ul>\n<li><code>Node.js</code>（建议 LTS 版本）</li>\n<li><code>Git</code></li>\n</ul>\n<h2 id=\"常见坑\">常见坑</h2>\n<h3 id=\"坑一：仓库名必须是-`用户名.github.io`\">坑一：仓库名必须是 <code>用户名.github.io</code></h3>\n<p>否则部署上去页面 404。</p>\n<h3 id=\"坑二：SSH-权限问题\">坑二：SSH 权限问题</h3>\n<p>报错 <code>Permission denied (publickey)</code>，一般是 SSH key 没配好：</p>\n<pre data-lang=\"bash\"><code>ssh-keygen -t ed25519 -C \"your@email.com\"\n# 然后把公钥添加到 GitHub → Settings → SSH keys\nssh -T git@github.com</code></pre>\n<h3 id=\"坑三：配置文件格式\">坑三：配置文件格式</h3>\n<p><code>_config.yml</code> 冒号后面必须有空格：</p>\n<pre data-lang=\"yaml\"><code>title: 我的博客   # 正确\ntitle:我的博客    # 错误，会解析失败</code></pre>\n<h2 id=\"部署命令\">部署命令</h2>\n<pre data-lang=\"bash\"><code>hexo clean &amp;&amp; hexo generate &amp;&amp; hexo deploy</code></pre>\n<p>改了配置没效果？先 <code>hexo clean</code> 再重新生成，九成的诡异问题都能解决。</p>"
   }
 ]
