@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>归档 · Akang的博客</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">A<span>kang</span></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="archive.html" class="active">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+      <button class="theme-toggle" id="themeToggle" title="切换深浅模式">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>归档</h1>
+  <p id="archiveSummary">按时间倒序，记录每一篇文字</p>
+</div>
+
+<main class="container" id="archiveList"></main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Akang的博客 · 用文字对抗遗忘</p>
+    <p>Powered by ❤️ · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/blog.js"></script>
+<script>
+  initTheme();
+
+  (async () => {
+    const posts = await getPosts();
+    const listEl = document.getElementById('archiveList');
+    document.getElementById('archiveSummary').textContent =
+      `共 ${posts.length} 篇文章，继续加油 ✍️`;
+    if (!posts.length) {
+      listEl.innerHTML = '<div class="empty-tip">还没有文章</div>';
+      return;
+    }
+    const byYear = {};
+    for (const p of posts) {
+      const year = p.date.slice(0, 4);
+      (byYear[year] = byYear[year] || []).push(p);
+    }
+    listEl.innerHTML = Object.keys(byYear).sort((a, b) => b - a).map(year => `
+      <div class="year-block">
+        <h2>${year}</h2>
+        <div class="timeline">${byYear[year].map(rowHTML).join('')}</div>
+      </div>`).join('');
+  })();
+</script>
+</body>
+</html>

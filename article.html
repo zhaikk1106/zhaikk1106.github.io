@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章 · Akang的博客</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">A<span>kang</span></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+      <button class="theme-toggle" id="themeToggle" title="切换深浅模式">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<main class="article-layout">
+  <div class="article-main" id="articleWrap">
+    <div class="empty-tip">加载中…</div>
+  </div>
+  <aside class="toc" id="toc">
+    <div class="toc-title">目录</div>
+    <ul id="tocList"></ul>
+  </aside>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Akang的博客 · 用文字对抗遗忘</p>
+    <p>Powered by ❤️ · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/blog.js"></script>
+<script>
+  initTheme();
+
+  (async () => {
+    const id = new URLSearchParams(location.search).get('id');
+    const posts = await getPosts();
+    const idx = posts.findIndex(p => p.id === id);
+    const wrap = document.getElementById('articleWrap');
+
+    if (idx === -1) {
+      wrap.innerHTML = '<div class="empty-tip">文章不存在，<a href="index.html" style="color:var(--accent)">返回首页</a></div>';
+      document.getElementById('toc').style.display = 'none';
+      return;
+    }
+    const p = posts[idx];
+    const prev = posts[idx + 1]; // 按时间倒序，idx+1 是更早的一篇
+    const next = posts[idx - 1];
+
+    document.title = `${p.title} · Akang的博客`;
+    wrap.innerHTML = `
+      <div class="article-head">
+        <div class="post-meta">${fmtDate(p.date)} · ${esc(p.category)} · ${p.minutes} 分钟阅读</div>
+        <h1>${esc(p.title)}</h1>
+        <div class="post-tags">
+          ${p.tags.map(t => `<a href="tags.html?tag=${encodeURIComponent(t)}"><span># ${esc(t)}</span></a>`).join('')}
+        </div>
+      </div>
+      <div class="article-content">${p.html}</div>
+      <div class="article-nav">
+        ${prev ? `<a href="article.html?id=${encodeURIComponent(prev.id)}">← ${esc(prev.title)}</a>` : '<span></span>'}
+        ${next ? `<a class="next" href="article.html?id=${encodeURIComponent(next.id)}">${esc(next.title)} →</a>` : '<span></span>'}
+      </div>`;
+
+    initProgressBar();
+    initTOC();
+    initCodeCopy();
+  })();
+</script>
+</body>
+</html>

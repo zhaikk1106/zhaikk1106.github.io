@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标签 · Akang的博客</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">A<span>kang</span></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html" class="active">标签</a>
+      <a href="about.html">关于</a>
+      <button class="theme-toggle" id="themeToggle" title="切换深浅模式">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>标签</h1>
+  <p>点击标签筛选相关文章</p>
+</div>
+
+<main class="container">
+  <div class="tag-cloud" id="tagCloud"></div>
+  <div id="filtered" style="margin-top:24px"></div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Akang的博客 · 用文字对抗遗忘</p>
+    <p>Powered by ❤️ · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/blog.js"></script>
+<script>
+  initTheme();
+
+  (async () => {
+    const posts = await getPosts();
+    const cloudEl = document.getElementById('tagCloud');
+    const filteredEl = document.getElementById('filtered');
+
+    // 统计标签
+    const counter = {};
+    for (const p of posts) for (const t of p.tags) counter[t] = (counter[t] || 0) + 1;
+    const tags = Object.keys(counter).sort((a, b) => counter[b] - counter[a]);
+
+    if (!tags.length) {
+      cloudEl.innerHTML = '<div class="empty-tip">还没有标签</div>';
+      return;
+    }
+    cloudEl.innerHTML = tags.map(t =>
+      `<a href="?tag=${encodeURIComponent(t)}" data-tag="${esc(t)}">${esc(t)}<span class="tag-count">${counter[t]}</span></a>`
+    ).join('');
+
+    // 根据 URL 参数筛选
+    const active = new URLSearchParams(location.search).get('tag');
+    if (active) {
+      cloudEl.querySelectorAll('a').forEach(a =>
+        a.classList.toggle('active', a.dataset.tag === active));
+      const matched = posts.filter(p => p.tags.includes(active));
+      filteredEl.innerHTML = matched.length
+        ? `<div class="section-title">「${esc(active)}」下的文章</div>${matched.map(rowHTML).join('')}`
+        : '<div class="empty-tip">该标签下暂无文章</div>';
+    }
+  })();
+</script>
+</body>
+</html>

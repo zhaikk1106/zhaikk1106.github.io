@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分类 · Akang的博客</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">A<span>kang</span></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      <a href="about.html">关于</a>
+      <button class="theme-toggle" id="themeToggle" title="切换深浅模式">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>分类</h1>
+  <p>按主题整理的全部文章</p>
+</div>
+
+<main class="container" id="catList"></main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Akang的博客 · 用文字对抗遗忘</p>
+    <p>Powered by ❤️ · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script src="assets/blog.js"></script>
+<script>
+  initTheme();
+
+  (async () => {
+    const posts = await getPosts();
+    const listEl = document.getElementById('catList');
+    if (!posts.length) {
+      listEl.innerHTML = '<div class="empty-tip">还没有文章</div>';
+      return;
+    }
+    const byCat = {};
+    for (const p of posts) (byCat[p.category] = byCat[p.category] || []).push(p);
+    listEl.innerHTML = Object.keys(byCat).map(cat => `
+      <div class="cat-group">
+        <h2>📁 ${esc(cat)} <span class="tag-count">${byCat[cat].length} 篇</span></h2>
+        ${byCat[cat].map(rowHTML).join('')}
+      </div>`).join('');
+  })();
+</script>
+</body>
+</html>
