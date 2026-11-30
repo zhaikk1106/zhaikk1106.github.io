@@ -48,5 +48,5 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "推送成功！" -ForegroundColor Green
-Write-Host "首次部署请到 Settings -> Pages，把 Source 设为 GitHub Actions"
+Write-Host "GitHub Actions 会自动发布，约 1 分钟后生效：https://$repo"
 Write-Host "站点地址：https://$repo"
